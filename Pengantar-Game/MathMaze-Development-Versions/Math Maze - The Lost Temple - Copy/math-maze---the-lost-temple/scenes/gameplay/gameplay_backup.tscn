@@ -1,0 +1,632 @@
+[gd_scene format=3 uid="uid://5jexk2emtjlp"]
+
+[ext_resource type="Texture2D" uid="uid://cd6e4d3v7oxgf" path="res://assets/environment/BackgroundGame.png" id="1_tjnh7"]
+[ext_resource type="PackedScene" uid="uid://bpx37xe5xoias" path="res://scenes/Player/player.tscn" id="2_dhvhp"]
+[ext_resource type="Texture2D" uid="uid://c5qn8nxtp50f0" path="res://assets/characters/frames/walk_down.png" id="3_eidc7"]
+[ext_resource type="Texture2D" uid="uid://ce4i58bqitjn5" path="res://assets/characters/frames/walk_down2.png" id="4_k2ybm"]
+[ext_resource type="Texture2D" uid="uid://bhvsmhh4a2qvk" path="res://assets/characters/frames/walk_left2.png" id="5_oys8f"]
+[ext_resource type="Texture2D" uid="uid://bg4k87u8gvo5p" path="res://assets/characters/frames/walk_left.png" id="6_ool7p"]
+[ext_resource type="Texture2D" uid="uid://dlo1c3bkb2rj0" path="res://assets/characters/frames/walk_right.png" id="7_mlckx"]
+[ext_resource type="Texture2D" uid="uid://ble3dpuyhnmtu" path="res://assets/characters/frames/walk_right1.png" id="8_gnno6"]
+[ext_resource type="Texture2D" uid="uid://c7d7xm5n4w2rx" path="res://assets/characters/frames/walk_up1.png" id="9_qbg0l"]
+[ext_resource type="Texture2D" uid="uid://dk4kr6hsg1pwh" path="res://assets/characters/frames/walk_up2.png" id="10_olroq"]
+[ext_resource type="Texture2D" uid="uid://cjpt2ramiybyc" path="res://assets/characters/frames/walk_up3.png" id="11_37vvm"]
+[ext_resource type="Texture2D" uid="uid://bl3ni0hseipmf" path="res://assets/environment/gerbang_kecil2.png" id="12_f0nbs"]
+[ext_resource type="Script" uid="uid://qmwj1u2cseg7" path="res://scenes/gameplay/gate_interaction.gd" id="13_8fqrb"]
+[ext_resource type="Script" uid="uid://b8hr3frps21lc" path="res://scenes/gameplay/question_panel.gd" id="14_nolu0"]
+[ext_resource type="Texture2D" uid="uid://db3npcixymg56" path="res://assets/ui/Papan_Soal1.png" id="15_kumxx"]
+[ext_resource type="Texture2D" uid="uid://rcd827grgx77" path="res://assets/ui/Papan_Soal2.png" id="16_eln67"]
+[ext_resource type="Texture2D" uid="uid://cy8j50iitc2lr" path="res://assets/ui/Papan_Soal3.png" id="17_kipbr"]
+[ext_resource type="Script" uid="uid://xjwqymiwt6om" path="res://scenes/gameplay/hu_droot.gd" id="18_s43g5"]
+[ext_resource type="Texture2D" uid="uid://bpp0u8hod4dr3" path="res://assets/ui/papan_nyawa1.png" id="19_dy5qg"]
+[ext_resource type="Script" uid="uid://dqx31cflqmula" path="res://scenes/gameplay/health_manager.gd" id="20_vjn6x"]
+[ext_resource type="Texture2D" uid="uid://bb3hpj65lstm4" path="res://assets/ui/heart_full1.png" id="21_8mdw6"]
+[ext_resource type="Texture2D" uid="uid://diljptreps2ok" path="res://assets/ui/heart_empty1.png" id="22_pvkhu"]
+[ext_resource type="PackedScene" uid="uid://bd71bbre371fq" path="res://scenes/main_menu/main_menu.tscn" id="23_ifiph"]
+[ext_resource type="Texture2D" uid="uid://bjko2pw7fj2r5" path="res://assets/ui/game_over_screen.png" id="24_hit7w"]
+[ext_resource type="Script" uid="uid://dek3opbohfkjs" path="res://scripts/ui/game_notification.gd.gd" id="25_ytxa4"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_m3hu3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_eidc7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_k2ybm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_k2ybm")
+}],
+"loop": 1,
+"name": &"walk_down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_oys8f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_oys8f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_ool7p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_ool7p")
+}],
+"loop": 1,
+"name": &"walk_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_mlckx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_gnno6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_mlckx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_gnno6")
+}],
+"loop": 1,
+"name": &"walk_right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_qbg0l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_olroq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_37vvm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_qbg0l")
+}],
+"loop": 1,
+"name": &"walk_up",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2uf65"]
+size = Vector2(162.5428, 164.2009)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uxsw8"]
+size = Vector2(259.93213, 103.52063)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uj04i"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.16078432, 0.16078432, 0.16078432, 0.8)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.7411765, 0.7411765, 0.7411765, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v32cd"]
+size = Vector2(72, 108.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mrqd2"]
+size = Vector2(76.5, 48.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xsc55"]
+size = Vector2(53.5, 109)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_37lg0"]
+size = Vector2(81, 33)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0n637"]
+size = Vector2(75, 76.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s7b7s"]
+size = Vector2(87.5, 31)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p5viw"]
+bg_color = Color(0.16078432, 0.1254902, 0.09803922, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.72156864, 0.5411765, 0.25882354, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jc63w"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+bg_color = Color(0.16078432, 0.1254902, 0.09803922, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.7442712, 0.53184265, 0.12857057, 0.88235295)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7h7mn"]
+size = Vector2(67, 23.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vpupq"]
+size = Vector2(21, 41)
+
+[node name="gameplay" type="Node2D" unique_id=1723254537]
+
+[node name="background" type="Sprite2D" parent="." unique_id=1344844770]
+z_index = -1
+position = Vector2(639.25, 358)
+scale = Vector2(0.75687796, 0.75451654)
+texture = ExtResource("1_tjnh7")
+
+[node name="Walls" type="StaticBody2D" parent="background" unique_id=1521240569]
+position = Vector2(-844.58795, -474.476)
+scale = Vector2(1.321217, 1.325352)
+
+[node name="Wall1" type="CollisionPolygon2D" parent="background/Walls" unique_id=869829640]
+polygon = PackedVector2Array(611, 439, 612, 500, 774, 499, 774, 474, 871, 475, 872, 524, 950, 524, 977, 494, 1036, 492, 1040, 402, 937, 404, 938, 351, 839, 352, 840, 381, 758, 380, 758, 426, 758, 442)
+
+[node name="Wall2" type="CollisionPolygon2D" parent="background/Walls" unique_id=1498668354]
+polygon = PackedVector2Array(165, 591, 169, 667, 1013, 662, 1009, 592, 765, 593, 765, 577, 333, 582, 329, 493, 254, 492, 254, 583)
+
+[node name="Wall3" type="CollisionPolygon2D" parent="background/Walls" unique_id=117017387]
+polygon = PackedVector2Array(10, 656, 79, 658, 85, 522, 192, 501, 197, 291, 292, 286, 284, 173, 1119, 167, 1121, 2, 6, 6)
+
+[node name="Wall4" type="CollisionPolygon2D" parent="background/Walls" unique_id=1467570176]
+polygon = PackedVector2Array(991, 570, 1015, 707, 1268, 707, 1271, 3, 1121, 1, 1121, 60, 1218, 63, 1224, 163, 1197, 176, 1197, 402, 1049, 403, 1049, 521, 1092, 522, 1092, 567)
+
+[node name="Wall5" type="CollisionPolygon2D" parent="background/Walls" unique_id=1960875528]
+polygon = PackedVector2Array(254, 323, 256, 444, 391, 443, 393, 518, 523, 517, 522, 379, 692, 379, 691, 314, 784, 318, 791, 304, 846, 304, 864, 306, 886, 305, 992, 305, 992, 351, 1130, 352, 1130, 229, 902, 231, 762, 229, 760, 208, 338, 211, 340, 321)
+
+[node name="Wall6" type="CollisionPolygon2D" parent="background/Walls" unique_id=790620838]
+polygon = PackedVector2Array(2, 668, 2, 719, 1016, 722, 1012, 671, 162, 670, 162, 710, 9, 710, 8, 663)
+
+[node name="player" parent="." unique_id=1199615995 instance=ExtResource("2_dhvhp")]
+position = Vector2(28, 17)
+
+[node name="CollisionShape2D" parent="player" index="1" unique_id=302524329]
+position = Vector2(87, 670)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="player" unique_id=106083508]
+position = Vector2(88.00001, 664.99994)
+scale = Vector2(0.28125003, 0.23437503)
+sprite_frames = SubResource("SpriteFrames_m3hu3")
+animation = &"walk_up"
+
+[node name="Gate1" type="Sprite2D" parent="." unique_id=1638048340]
+position = Vector2(115, 608.00006)
+scale = Vector2(0.34911245, 0.4567567)
+texture = ExtResource("12_f0nbs")
+
+[node name="GateBlocker" type="StaticBody2D" parent="Gate1" unique_id=1722513190]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gate1/GateBlocker" unique_id=1980469395]
+position = Vector2(2553.9795, -333.87555)
+scale = Vector2(0.9999992, 0.9999994)
+shape = SubResource("RectangleShape2D_2uf65")
+
+[node name="InteractionArea" type="Area2D" parent="Gate1" unique_id=669560107]
+script = ExtResource("13_8fqrb")
+question_panel_path = NodePath("../../CanvasLayer/QuestionPanel")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gate1/InteractionArea" unique_id=1397552904]
+position = Vector2(2553.9814, -237.85486)
+scale = Vector2(0.9999996, 0.99999964)
+shape = SubResource("RectangleShape2D_uxsw8")
+
+[node name="InteractionPrompt" type="Panel" parent="Gate1" unique_id=1820913049]
+offset_left = 2497.7625
+offset_top = -363.4321
+offset_right = 2612.3389
+offset_bottom = -271.4794
+theme_override_styles/panel = SubResource("StyleBoxFlat_uj04i")
+
+[node name="Label" type="Label" parent="Gate1/InteractionPrompt" unique_id=2120858472]
+layout_mode = 0
+offset_left = 31.508492
+offset_top = 6.5680523
+offset_right = 85.28804
+offset_bottom = 83.19525
+theme_override_font_sizes/font_size = 50
+text = "E"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Gate2" type="Sprite2D" parent="." unique_id=1085529119]
+
+[node name="GateBlocker" type="StaticBody2D" parent="Gate2" unique_id=1327091840]
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Gate2/GateBlocker" unique_id=1913609192]
+position = Vector2(824, 278.75)
+shape = SubResource("RectangleShape2D_v32cd")
+
+[node name="InteractionArea" type="Area2D" parent="Gate2" unique_id=29954256]
+script = ExtResource("13_8fqrb")
+question_panel_path = NodePath("../../CanvasLayer/QuestionPanel2")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Gate2/InteractionArea" unique_id=1068192740]
+position = Vector2(821.75, 308.75)
+shape = SubResource("RectangleShape2D_mrqd2")
+
+[node name="InteractionPrompt" type="Panel" parent="Gate2" unique_id=138686459]
+offset_left = 798.0
+offset_top = 244.0
+offset_right = 846.00006
+offset_bottom = 295.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_uj04i")
+
+[node name="Label" type="Label" parent="Gate2/InteractionPrompt" unique_id=35406126]
+layout_mode = 0
+offset_left = 12.000015
+offset_top = -1.5258789e-05
+offset_right = 37.7798
+offset_bottom = 48.999985
+theme_override_font_sizes/font_size = 35
+text = "E"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Gate3" type="Sprite2D" parent="." unique_id=106904396]
+
+[node name="GateBlocker" type="StaticBody2D" parent="Gate3" unique_id=233440796]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gate3/GateBlocker" unique_id=877221387]
+position = Vector2(497.25, 152.5)
+shape = SubResource("RectangleShape2D_xsc55")
+
+[node name="InteractionArea" type="Area2D" parent="Gate3" unique_id=1382791178]
+script = ExtResource("13_8fqrb")
+question_panel_path = NodePath("../../CanvasLayer/QuestionPanel3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gate3/InteractionArea" unique_id=591449089]
+position = Vector2(499, 173.5)
+shape = SubResource("RectangleShape2D_37lg0")
+
+[node name="InteractionPrompt" type="Panel" parent="Gate3" unique_id=278209556]
+offset_left = 474.0
+offset_top = 104.0
+offset_right = 522.0
+offset_bottom = 153.99997
+theme_override_styles/panel = SubResource("StyleBoxFlat_uj04i")
+
+[node name="Label" type="Label" parent="Gate3/InteractionPrompt" unique_id=747229196]
+layout_mode = 0
+offset_left = 12.000015
+offset_top = -2.0
+offset_right = 37.7798
+offset_bottom = 47.0
+theme_override_font_sizes/font_size = 35
+text = "E"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ExitGate" type="Sprite2D" parent="." unique_id=2007595850]
+
+[node name="ExitBlocker" type="StaticBody2D" parent="ExitGate" unique_id=422220455]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitGate/ExitBlocker" unique_id=104787547]
+position = Vector2(1182.5, 98.25)
+shape = SubResource("RectangleShape2D_0n637")
+
+[node name="ExitArea" type="Area2D" parent="ExitGate" unique_id=1881132974]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitGate/ExitArea" unique_id=373158508]
+position = Vector2(1176.25, 157)
+shape = SubResource("RectangleShape2D_s7b7s")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1219547162]
+
+[node name="QuestionPanel" type="Control" parent="CanvasLayer" unique_id=623314436]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("14_nolu0")
+gate_blocker_path = NodePath("../../Gate1/GateBlocker")
+
+[node name="QuestionBoard" type="TextureRect" parent="CanvasLayer/QuestionPanel" unique_id=1281332323]
+layout_mode = 0
+offset_left = 366.0
+offset_top = 193.0
+offset_right = 926.0
+offset_bottom = 553.0
+texture = ExtResource("15_kumxx")
+expand_mode = 1
+
+[node name="AnswerA" type="Button" parent="CanvasLayer/QuestionPanel" unique_id=1545635966]
+layout_mode = 0
+offset_left = 492.0
+offset_top = 414.0
+offset_right = 638.0
+offset_bottom = 445.0
+
+[node name="AnswerB" type="Button" parent="CanvasLayer/QuestionPanel" unique_id=640895322]
+layout_mode = 0
+offset_left = 657.0
+offset_top = 414.0
+offset_right = 801.0
+offset_bottom = 445.0
+
+[node name="AnswerC" type="Button" parent="CanvasLayer/QuestionPanel" unique_id=47371155]
+layout_mode = 0
+offset_left = 492.0
+offset_top = 458.0
+offset_right = 636.0
+offset_bottom = 489.0
+
+[node name="AnswerD" type="Button" parent="CanvasLayer/QuestionPanel" unique_id=1697614259]
+layout_mode = 0
+offset_left = 657.0
+offset_top = 458.0
+offset_right = 801.0
+offset_bottom = 489.0
+
+[node name="FeedbackLabel" type="Label" parent="CanvasLayer/QuestionPanel" unique_id=2053922278]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="QuestionPanel2" type="Control" parent="CanvasLayer" unique_id=293248956]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("14_nolu0")
+correct_answer = "C"
+gate_blocker_path = NodePath("../../Gate2/GateBlocker")
+
+[node name="QuestionBoard" type="TextureRect" parent="CanvasLayer/QuestionPanel2" unique_id=894928169]
+layout_mode = 0
+offset_left = 366.0
+offset_top = 193.0
+offset_right = 926.0
+offset_bottom = 553.0
+texture = ExtResource("16_eln67")
+expand_mode = 1
+
+[node name="AnswerA" type="Button" parent="CanvasLayer/QuestionPanel2" unique_id=1076229623]
+layout_mode = 0
+offset_left = 492.0
+offset_top = 414.0
+offset_right = 638.0
+offset_bottom = 445.0
+
+[node name="AnswerB" type="Button" parent="CanvasLayer/QuestionPanel2" unique_id=2009955566]
+layout_mode = 0
+offset_left = 657.0
+offset_top = 414.0
+offset_right = 801.0
+offset_bottom = 445.0
+
+[node name="AnswerC" type="Button" parent="CanvasLayer/QuestionPanel2" unique_id=630013909]
+layout_mode = 0
+offset_left = 492.0
+offset_top = 458.0
+offset_right = 636.0
+offset_bottom = 489.0
+
+[node name="AnswerD" type="Button" parent="CanvasLayer/QuestionPanel2" unique_id=1541475356]
+layout_mode = 0
+offset_left = 657.0
+offset_top = 458.0
+offset_right = 801.0
+offset_bottom = 489.0
+
+[node name="FeedbackLabel" type="Label" parent="CanvasLayer/QuestionPanel2" unique_id=1840462653]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="QuestionPanel3" type="Control" parent="CanvasLayer" unique_id=439014957]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("14_nolu0")
+correct_answer = "C"
+gate_blocker_path = NodePath("../../Gate3/GateBlocker")
+
+[node name="QuestionBoard" type="TextureRect" parent="CanvasLayer/QuestionPanel3" unique_id=392858738]
+layout_mode = 0
+offset_left = 366.0
+offset_top = 193.0
+offset_right = 926.0
+offset_bottom = 553.0
+texture = ExtResource("17_kipbr")
+expand_mode = 1
+
+[node name="AnswerA" type="Button" parent="CanvasLayer/QuestionPanel3" unique_id=28233970]
+layout_mode = 0
+offset_left = 492.0
+offset_top = 414.0
+offset_right = 638.0
+offset_bottom = 445.0
+
+[node name="AnswerB" type="Button" parent="CanvasLayer/QuestionPanel3" unique_id=1882811279]
+layout_mode = 0
+offset_left = 657.0
+offset_top = 414.0
+offset_right = 801.0
+offset_bottom = 445.0
+
+[node name="AnswerC" type="Button" parent="CanvasLayer/QuestionPanel3" unique_id=901980656]
+layout_mode = 0
+offset_left = 492.0
+offset_top = 458.0
+offset_right = 636.0
+offset_bottom = 489.0
+
+[node name="AnswerD" type="Button" parent="CanvasLayer/QuestionPanel3" unique_id=1780388614]
+layout_mode = 0
+offset_left = 657.0
+offset_top = 458.0
+offset_right = 801.0
+offset_bottom = 489.0
+
+[node name="FeedbackLabel" type="Label" parent="CanvasLayer/QuestionPanel3" unique_id=205825096]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="HUDroot" type="CanvasLayer" parent="CanvasLayer" unique_id=2122334939]
+script = ExtResource("18_s43g5")
+
+[node name="HealthBackground" type="TextureRect" parent="CanvasLayer/HUDroot" unique_id=138544275]
+z_index = 1
+offset_left = 940.0
+offset_top = 11.0
+offset_right = 1113.0
+offset_bottom = 78.0
+texture = ExtResource("19_dy5qg")
+expand_mode = 1
+
+[node name="HealthContainer" type="HBoxContainer" parent="CanvasLayer/HUDroot/HealthBackground" unique_id=1649208943]
+z_index = 2
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 0
+offset_left = 20.0
+offset_top = 14.0
+offset_right = 148.0
+offset_bottom = 54.0
+script = ExtResource("20_vjn6x")
+heart_full = ExtResource("21_8mdw6")
+heart_empty = ExtResource("22_pvkhu")
+main_menu_scene = ExtResource("23_ifiph")
+
+[node name="Heart1" type="TextureRect" parent="CanvasLayer/HUDroot/HealthBackground/HealthContainer" unique_id=1442853413]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = ExtResource("21_8mdw6")
+stretch_mode = 5
+
+[node name="Heart2" type="TextureRect" parent="CanvasLayer/HUDroot/HealthBackground/HealthContainer" unique_id=1174528750]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = ExtResource("21_8mdw6")
+stretch_mode = 5
+
+[node name="Heart3" type="TextureRect" parent="CanvasLayer/HUDroot/HealthBackground/HealthContainer" unique_id=1216562256]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = ExtResource("21_8mdw6")
+stretch_mode = 5
+
+[node name="GameOverPanel" type="Control" parent="CanvasLayer/HUDroot/HealthBackground" unique_id=1805567362]
+visible = false
+anchors_preset = 0
+offset_left = 152.0
+offset_top = 14.0
+offset_right = 152.0
+offset_bottom = 54.0
+
+[node name="Background" type="TextureRect" parent="CanvasLayer/HUDroot/HealthBackground/GameOverPanel" unique_id=679894400]
+layout_mode = 0
+offset_left = -1088.0
+offset_top = -23.0
+offset_right = 192.0
+offset_bottom = 697.0
+texture = ExtResource("24_hit7w")
+expand_mode = 1
+
+[node name="Buttons" type="Control" parent="CanvasLayer/HUDroot/HealthBackground/GameOverPanel" unique_id=586694101]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="MainLagiButton" type="Button" parent="CanvasLayer/HUDroot/HealthBackground/GameOverPanel/Buttons" unique_id=1977025715]
+layout_mode = 0
+offset_left = -630.0
+offset_top = 436.0
+offset_right = -263.0
+offset_bottom = 500.0
+
+[node name="KembaliMenuButton" type="Button" parent="CanvasLayer/HUDroot/HealthBackground/GameOverPanel/Buttons" unique_id=1297383221]
+layout_mode = 0
+offset_left = -626.0
+offset_top = 530.0
+offset_right = -268.0
+offset_bottom = 590.0
+
+[node name="GameNotification" type="PanelContainer" parent="CanvasLayer/HUDroot" unique_id=311612283]
+visible = false
+offset_left = 396.0
+offset_top = 83.0
+offset_right = 941.0
+offset_bottom = 168.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_p5viw")
+script = ExtResource("25_ytxa4")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/HUDroot/GameNotification" unique_id=2140112523]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="NotificationTitle" type="Label" parent="CanvasLayer/HUDroot/GameNotification/VBoxContainer" unique_id=461545914]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9490196, 0.8, 0.45882353, 1)
+theme_override_font_sizes/font_size = 22
+text = "✦ GERBANG PERTAMA TERBUKA ✦"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NotificationMessage" type="Label" parent="CanvasLayer/HUDroot/GameNotification/VBoxContainer" unique_id=1776432344]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.84313726, 0.70980394, 1)
+theme_override_font_sizes/font_size = 16
+text = "Jawabanmu benar! Lanjutkan perjalanan menuju gerbang berikutnya."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TimerBackground" type="PanelContainer" parent="CanvasLayer/HUDroot" unique_id=896918308]
+offset_left = 849.0
+offset_top = 22.0
+offset_right = 933.0
+offset_bottom = 61.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_jc63w")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/HUDroot/TimerBackground" unique_id=804432988]
+layout_mode = 2
+
+[node name="TimerIcon" type="Label" parent="CanvasLayer/HUDroot/TimerBackground/HBoxContainer" unique_id=1604443216]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9490196, 0.8, 0.45882353, 1)
+text = "◷"
+
+[node name="TimerLabel" type="Label" parent="CanvasLayer/HUDroot/TimerBackground/HBoxContainer" unique_id=37972483]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9490196, 0.8, 0.45882353, 1)
+text = "00:00"
+
+[node name="WallBoundries" type="StaticBody2D" parent="." unique_id=326132687]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallBoundries" unique_id=1110154823]
+position = Vector2(1162.5, 242)
+shape = SubResource("RectangleShape2D_7h7mn")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="WallBoundries" unique_id=915499352]
+position = Vector2(1116.5, 209.5)
+shape = SubResource("RectangleShape2D_vpupq")
+
+[connection signal="pressed" from="CanvasLayer/HUDroot/HealthBackground/GameOverPanel/Buttons/MainLagiButton" to="player" method="_on_main_lagi_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/HUDroot/HealthBackground/GameOverPanel/Buttons/KembaliMenuButton" to="player" method="_on_kembali_menu_button_pressed"]
+
+[editable path="player"]

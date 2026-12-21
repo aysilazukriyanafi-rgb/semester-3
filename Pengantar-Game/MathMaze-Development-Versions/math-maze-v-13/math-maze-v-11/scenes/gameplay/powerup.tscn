@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/gameplay/pickup.gd" id="1_l1ah0"]
+[ext_resource type="Texture2D" path="res://assets/environment/pu_speed.png" id="2_ou3cx"]
+
+[node name="PowerUp" type="Node2D" unique_id=898332956]
+script = ExtResource("1_l1ah0")
+
+[node name="Picture" type="Sprite2D" parent="." unique_id=807141421]
+texture = ExtResource("2_ou3cx")

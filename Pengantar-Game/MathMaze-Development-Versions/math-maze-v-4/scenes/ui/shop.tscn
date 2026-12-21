@@ -1,0 +1,213 @@
+[gd_scene format=3 uid="uid://cklfykl06xu0s"]
+
+[ext_resource type="Script" uid="uid://cno34xqdubv63" path="res://scenes/ui/shop.gd" id="1_2i61c"]
+[ext_resource type="Texture2D" uid="uid://sgnyj3fpgd81" path="res://assets/ui/Math Maze_ The Lost Temple.png" id="2_85p0y"]
+[ext_resource type="Texture2D" uid="uid://cnwamnkw2bkws" path="res://assets/characters/frames/walk_down.png" id="3_kdvrj"]
+
+[node name="Shop" type="Control" unique_id=1917110680]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_2i61c")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1064943861]
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+texture = ExtResource("2_85p0y")
+expand_mode = 1
+
+[node name="Shade" type="ColorRect" parent="." unique_id=2133094495]
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0, 0, 0, 0.65)
+
+[node name="Center" type="CenterContainer" parent="." unique_id=1301278643]
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+
+[node name="Board" type="PanelContainer" parent="Center" unique_id=576663353]
+custom_minimum_size = Vector2(1080, 0)
+layout_mode = 2
+
+[node name="Content" type="VBoxContainer" parent="Center/Board" unique_id=778063922]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Title" type="Label" parent="Center/Board/Content" unique_id=500597357]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.75686276, 0.4392157, 1)
+theme_override_font_sizes/font_size = 36
+text = "TOKO SKIN"
+horizontal_alignment = 1
+
+[node name="CoinLabel" type="Label" parent="Center/Board/Content" unique_id=1840200444]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9607843, 0.9098039, 0.8235294, 1)
+theme_override_font_sizes/font_size = 24
+text = "Koinmu: 0"
+horizontal_alignment = 1
+
+[node name="Cards" type="HBoxContainer" parent="Center/Board/Content" unique_id=481826795]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="Skin1" type="VBoxContainer" parent="Center/Board/Content/Cards" unique_id=729325251]
+custom_minimum_size = Vector2(196, 0)
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Picture" type="TextureRect" parent="Center/Board/Content/Cards/Skin1" unique_id=1953529991]
+custom_minimum_size = Vector2(180, 220)
+layout_mode = 2
+texture = ExtResource("3_kdvrj")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NameLabel" type="Label" parent="Center/Board/Content/Cards/Skin1" unique_id=1487162223]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.75686276, 0.4392157, 1)
+theme_override_font_sizes/font_size = 22
+text = "Arkeolog"
+horizontal_alignment = 1
+
+[node name="BuyButton" type="Button" parent="Center/Board/Content/Cards/Skin1" unique_id=541527372]
+custom_minimum_size = Vector2(180, 48)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 22
+text = "0 koin"
+
+[node name="Skin2" type="VBoxContainer" parent="Center/Board/Content/Cards" unique_id=1324075642]
+custom_minimum_size = Vector2(196, 0)
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Picture" type="TextureRect" parent="Center/Board/Content/Cards/Skin2" unique_id=596763691]
+modulate = Color(0.5951719, 0.76138157, 0.9477126, 1)
+custom_minimum_size = Vector2(180, 220)
+layout_mode = 2
+texture = ExtResource("3_kdvrj")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NameLabel" type="Label" parent="Center/Board/Content/Cards/Skin2" unique_id=219713924]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.75686276, 0.4392157, 1)
+theme_override_font_sizes/font_size = 22
+text = "Samudra"
+horizontal_alignment = 1
+
+[node name="BuyButton" type="Button" parent="Center/Board/Content/Cards/Skin2" unique_id=212417136]
+custom_minimum_size = Vector2(180, 48)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 22
+text = "30 koin"
+
+[node name="Skin3" type="VBoxContainer" parent="Center/Board/Content/Cards" unique_id=65630790]
+custom_minimum_size = Vector2(196, 0)
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Picture" type="TextureRect" parent="Center/Board/Content/Cards/Skin3" unique_id=660920627]
+modulate = Color(0.09411765, 1, 1, 1)
+custom_minimum_size = Vector2(180, 220)
+layout_mode = 2
+texture = ExtResource("3_kdvrj")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NameLabel" type="Label" parent="Center/Board/Content/Cards/Skin3" unique_id=801376879]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.75686276, 0.4392157, 1)
+theme_override_font_sizes/font_size = 22
+text = "Hutan"
+horizontal_alignment = 1
+
+[node name="BuyButton" type="Button" parent="Center/Board/Content/Cards/Skin3" unique_id=1869054877]
+custom_minimum_size = Vector2(180, 48)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 22
+text = "50 koin"
+
+[node name="Skin4" type="VBoxContainer" parent="Center/Board/Content/Cards" unique_id=1466223449]
+custom_minimum_size = Vector2(196, 0)
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Picture" type="TextureRect" parent="Center/Board/Content/Cards/Skin4" unique_id=342645710]
+modulate = Color(1, 0.2901961, 1, 1)
+custom_minimum_size = Vector2(180, 220)
+layout_mode = 2
+texture = ExtResource("3_kdvrj")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NameLabel" type="Label" parent="Center/Board/Content/Cards/Skin4" unique_id=525400879]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.75686276, 0.4392157, 1)
+theme_override_font_sizes/font_size = 22
+text = "Anggrek"
+horizontal_alignment = 1
+
+[node name="BuyButton" type="Button" parent="Center/Board/Content/Cards/Skin4" unique_id=709103619]
+custom_minimum_size = Vector2(180, 48)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 22
+text = "80 koin"
+
+[node name="Skin5" type="VBoxContainer" parent="Center/Board/Content/Cards" unique_id=1619936500]
+custom_minimum_size = Vector2(196, 0)
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Picture" type="TextureRect" parent="Center/Board/Content/Cards/Skin5" unique_id=93969736]
+modulate = Color(1, 1, 0.3019608, 1)
+custom_minimum_size = Vector2(180, 220)
+layout_mode = 2
+texture = ExtResource("3_kdvrj")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NameLabel" type="Label" parent="Center/Board/Content/Cards/Skin5" unique_id=781716942]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.75686276, 0.4392157, 1)
+theme_override_font_sizes/font_size = 22
+text = "Emas"
+horizontal_alignment = 1
+
+[node name="BuyButton" type="Button" parent="Center/Board/Content/Cards/Skin5" unique_id=1286528687]
+custom_minimum_size = Vector2(180, 48)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 22
+text = "120 koin"
+
+[node name="BackButton" type="Button" parent="Center/Board/Content" unique_id=1682869757]
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+theme_override_font_sizes/font_size = 22
+text = "Kembali"
+
+[connection signal="pressed" from="Center/Board/Content/Cards/Skin1/BuyButton" to="." method="_on_buy_button_pressed" binds= [0]]
+[connection signal="pressed" from="Center/Board/Content/Cards/Skin2/BuyButton" to="." method="_on_buy_button_pressed" binds= [1]]
+[connection signal="pressed" from="Center/Board/Content/Cards/Skin3/BuyButton" to="." method="_on_buy_button_pressed" binds= [2]]
+[connection signal="pressed" from="Center/Board/Content/Cards/Skin4/BuyButton" to="." method="_on_buy_button_pressed" binds= [3]]
+[connection signal="pressed" from="Center/Board/Content/Cards/Skin5/BuyButton" to="." method="_on_buy_button_pressed" binds= [4]]
+[connection signal="pressed" from="Center/Board/Content/BackButton" to="." method="_on_back_button_pressed"]

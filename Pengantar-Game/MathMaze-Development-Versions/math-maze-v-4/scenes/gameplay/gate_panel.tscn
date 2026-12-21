@@ -1,0 +1,152 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/gameplay/gate_panel.gd" id="1_26in0"]
+
+[node name="GatePanel" type="CanvasLayer" unique_id=1790245683]
+layer = 5
+script = ExtResource("1_26in0")
+
+[node name="Shade" type="ColorRect" parent="." unique_id=1757181082]
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0, 0, 0, 0.6)
+
+[node name="Center" type="CenterContainer" parent="." unique_id=1434919520]
+offset_right = 1280.0
+offset_bottom = 720.0
+
+[node name="Board" type="PanelContainer" parent="Center" unique_id=2070220331]
+custom_minimum_size = Vector2(760, 0)
+layout_mode = 2
+
+[node name="Content" type="VBoxContainer" parent="Center/Board" unique_id=1444793848]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="GateTitle" type="Label" parent="Center/Board/Content" unique_id=1910116639]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.75686276, 0.4392157, 1)
+theme_override_font_sizes/font_size = 32
+text = "GERBANG 1"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Center/Board/Content" unique_id=1165364217]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9607843, 0.9098039, 0.8235294, 1)
+theme_override_font_sizes/font_size = 18
+text = "Susun batu angka agar perhitungannya benar"
+horizontal_alignment = 1
+
+[node name="Equation" type="Label" parent="Center/Board/Content" unique_id=581620357]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9607843, 0.9098039, 0.8235294, 1)
+theme_override_font_sizes/font_size = 44
+text = "? + ? = 12"
+horizontal_alignment = 1
+
+[node name="BagTitle" type="Label" parent="Center/Board/Content" unique_id=1627184586]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9607843, 0.9098039, 0.8235294, 1)
+theme_override_font_sizes/font_size = 18
+text = "Batu di tasmu (klik untuk memasang):"
+horizontal_alignment = 1
+
+[node name="Stones" type="HBoxContainer" parent="Center/Board/Content" unique_id=661708256]
+custom_minimum_size = Vector2(0, 62)
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Stone1" type="Button" parent="Center/Board/Content/Stones" unique_id=412515635]
+custom_minimum_size = Vector2(64, 60)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 26
+text = "2"
+
+[node name="Stone2" type="Button" parent="Center/Board/Content/Stones" unique_id=1807090989]
+custom_minimum_size = Vector2(64, 60)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 26
+text = "3"
+
+[node name="Stone3" type="Button" parent="Center/Board/Content/Stones" unique_id=1488270101]
+custom_minimum_size = Vector2(64, 60)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 26
+text = "4"
+
+[node name="Stone4" type="Button" parent="Center/Board/Content/Stones" unique_id=799812113]
+custom_minimum_size = Vector2(64, 60)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 26
+text = "5"
+
+[node name="Stone5" type="Button" parent="Center/Board/Content/Stones" unique_id=646419619]
+custom_minimum_size = Vector2(64, 60)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 26
+text = "6"
+
+[node name="Stone6" type="Button" parent="Center/Board/Content/Stones" unique_id=738398402]
+custom_minimum_size = Vector2(64, 60)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 26
+text = "7"
+
+[node name="Feedback" type="Label" parent="Center/Board/Content" unique_id=81320435]
+custom_minimum_size = Vector2(0, 82)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.6156863, 0.47843137, 1)
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+
+[node name="Actions" type="HBoxContainer" parent="Center/Board/Content" unique_id=786043662]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="OpenButton" type="Button" parent="Center/Board/Content/Actions" unique_id=1151689144]
+custom_minimum_size = Vector2(200, 48)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 20
+text = "Buka Gerbang"
+
+[node name="RemoveButton" type="Button" parent="Center/Board/Content/Actions" unique_id=816116059]
+custom_minimum_size = Vector2(130, 48)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 20
+text = "Hapus"
+
+[node name="HintButton" type="Button" parent="Center/Board/Content/Actions" unique_id=378886584]
+custom_minimum_size = Vector2(210, 48)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 20
+text = "Petunjuk (5 koin)"
+
+[node name="BackButton" type="Button" parent="Center/Board/Content/Actions" unique_id=1766829814]
+custom_minimum_size = Vector2(130, 48)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 20
+text = "Kembali"
+
+[connection signal="pressed" from="Center/Board/Content/Stones/Stone1" to="." method="_on_stone_pressed" binds= [0]]
+[connection signal="pressed" from="Center/Board/Content/Stones/Stone2" to="." method="_on_stone_pressed" binds= [1]]
+[connection signal="pressed" from="Center/Board/Content/Stones/Stone3" to="." method="_on_stone_pressed" binds= [2]]
+[connection signal="pressed" from="Center/Board/Content/Stones/Stone4" to="." method="_on_stone_pressed" binds= [3]]
+[connection signal="pressed" from="Center/Board/Content/Stones/Stone5" to="." method="_on_stone_pressed" binds= [4]]
+[connection signal="pressed" from="Center/Board/Content/Stones/Stone6" to="." method="_on_stone_pressed" binds= [5]]
+[connection signal="pressed" from="Center/Board/Content/Actions/OpenButton" to="." method="_on_open_button_pressed"]
+[connection signal="pressed" from="Center/Board/Content/Actions/RemoveButton" to="." method="_on_remove_button_pressed"]
+[connection signal="pressed" from="Center/Board/Content/Actions/HintButton" to="." method="_on_hint_button_pressed"]
+[connection signal="pressed" from="Center/Board/Content/Actions/BackButton" to="." method="_on_back_button_pressed"]

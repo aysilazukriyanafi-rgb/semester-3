@@ -1,0 +1,343 @@
+[gd_scene format=3 uid="uid://blist2x0nodjb"]
+
+[ext_resource type="Script" uid="uid://cno34xqdubv63" path="res://scenes/ui/shop.gd" id="1_2i61c"]
+[ext_resource type="Texture2D" uid="uid://sgnyj3fpgd81" path="res://assets/ui/Math Maze_ The Lost Temple.png" id="2_85p0y"]
+[ext_resource type="Texture2D" uid="uid://cnwamnkw2bkws" path="res://assets/characters/frames/walk_down.png" id="3_kdvrj"]
+
+[sub_resource type="Gradient" id="Gradient_2i61c"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[node name="Shop" type="Control" unique_id=1917110680]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_2i61c")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1064943861]
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+texture = ExtResource("2_85p0y")
+expand_mode = 1
+
+[node name="Shade" type="ColorRect" parent="." unique_id=2133094495]
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0, 0, 0, 0.65)
+
+[node name="Fireflies" type="CPUParticles2D" parent="." unique_id=1819793902]
+position = Vector2(640, 360)
+amount = 36
+lifetime = 7.0
+preprocess = 7.0
+emission_shape = 3
+emission_rect_extents = Vector2(640, 360)
+direction = Vector2(0, -1)
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 6.0
+initial_velocity_max = 18.0
+scale_amount_min = 2.0
+scale_amount_max = 3.6
+color = Color(1, 0.92, 0.55, 1)
+color_ramp = SubResource("Gradient_2i61c")
+
+[node name="Center" type="CenterContainer" parent="." unique_id=1301278643]
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+
+[node name="Board" type="PanelContainer" parent="Center" unique_id=576663353]
+custom_minimum_size = Vector2(1100, 0)
+layout_mode = 2
+
+[node name="Content" type="VBoxContainer" parent="Center/Board" unique_id=778063922]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Title" type="Label" parent="Center/Board/Content" unique_id=500597357]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.75686276, 0.4392157, 1)
+theme_override_font_sizes/font_size = 36
+text = "TOKO & MISI"
+horizontal_alignment = 1
+
+[node name="CoinLabel" type="Label" parent="Center/Board/Content" unique_id=1840200444]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9607843, 0.9098039, 0.8235294, 1)
+theme_override_font_sizes/font_size = 24
+text = "Koinmu: 0"
+horizontal_alignment = 1
+
+[node name="Body" type="HBoxContainer" parent="Center/Board/Content" unique_id=756292890]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Preview" type="VBoxContainer" parent="Center/Board/Content/Body" unique_id=640881518]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Stage" type="Control" parent="Center/Board/Content/Body/Preview" unique_id=769196802]
+custom_minimum_size = Vector2(250, 270)
+clip_contents = true
+layout_mode = 2
+
+[node name="StageBack" type="ColorRect" parent="Center/Board/Content/Body/Preview/Stage" unique_id=1797386818]
+layout_mode = 0
+offset_right = 250.0
+offset_bottom = 270.0
+mouse_filter = 2
+color = Color(0.05, 0.03, 0.02, 0.55)
+
+[node name="Character" type="Node2D" parent="Center/Board/Content/Body/Preview/Stage" unique_id=355650704]
+position = Vector2(125, 150)
+scale = Vector2(2.4, 2.4)
+
+[node name="Body" type="Sprite2D" parent="Center/Board/Content/Body/Preview/Stage/Character" unique_id=344041774]
+z_index = 1
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("3_kdvrj")
+
+[node name="LookLabel" type="Label" parent="Center/Board/Content/Body/Preview" unique_id=2110476663]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9607843, 0.9098039, 0.8235294, 1)
+theme_override_font_sizes/font_size = 16
+text = "Penjelajah"
+horizontal_alignment = 1
+
+[node name="TurnButton" type="Button" parent="Center/Board/Content/Body/Preview" unique_id=176460297]
+custom_minimum_size = Vector2(200, 48)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 18
+text = "Putar karakter"
+
+[node name="Right" type="VBoxContainer" parent="Center/Board/Content/Body" unique_id=1105821869]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TabBar" type="HBoxContainer" parent="Center/Board/Content/Body/Right" unique_id=681770606]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="SkinTab" type="Button" parent="Center/Board/Content/Body/Right/TabBar" unique_id=1587908271]
+custom_minimum_size = Vector2(120, 44)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 20
+toggle_mode = true
+text = "Skin"
+
+[node name="MissionTab" type="Button" parent="Center/Board/Content/Body/Right/TabBar" unique_id=149684939]
+custom_minimum_size = Vector2(120, 44)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 20
+toggle_mode = true
+text = "Misi"
+
+[node name="Pages" type="VBoxContainer" parent="Center/Board/Content/Body/Right" unique_id=974299776]
+custom_minimum_size = Vector2(712, 406)
+layout_mode = 2
+
+[node name="SkinPage" type="GridContainer" parent="Center/Board/Content/Body/Right/Pages" unique_id=1286303380]
+layout_mode = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 5
+
+[node name="MissionPage" type="VBoxContainer" parent="Center/Board/Content/Body/Right/Pages" unique_id=1655281329]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Header" type="Label" parent="Center/Board/Content/Body/Right/Pages/MissionPage" unique_id=1564845322]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.75686276, 0.4392157, 1)
+theme_override_font_sizes/font_size = 24
+text = "Misi hari ini"
+horizontal_alignment = 1
+
+[node name="Mission1" type="PanelContainer" parent="Center/Board/Content/Body/Right/Pages/MissionPage" unique_id=475262387]
+layout_mode = 2
+
+[node name="Row" type="HBoxContainer" parent="Center/Board/Content/Body/Right/Pages/MissionPage/Mission1" unique_id=1465093193]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Text" type="Label" parent="Center/Board/Content/Body/Right/Pages/MissionPage/Mission1/Row" unique_id=297651092]
+custom_minimum_size = Vector2(330, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.9607843, 0.9098039, 0.8235294, 1)
+theme_override_font_sizes/font_size = 19
+text = "Misi"
+autowrap_mode = 3
+
+[node name="Bar" type="ProgressBar" parent="Center/Board/Content/Body/Right/Pages/MissionPage/Mission1/Row" unique_id=72869879]
+custom_minimum_size = Vector2(90, 22)
+layout_mode = 2
+size_flags_vertical = 4
+show_percentage = false
+
+[node name="Count" type="Label" parent="Center/Board/Content/Body/Right/Pages/MissionPage/Mission1/Row" unique_id=1379818546]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9607843, 0.9098039, 0.8235294, 1)
+theme_override_font_sizes/font_size = 18
+text = "0/0"
+horizontal_alignment = 1
+
+[node name="Reward" type="Label" parent="Center/Board/Content/Body/Right/Pages/MissionPage/Mission1/Row" unique_id=263279791]
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.75686276, 0.4392157, 1)
+theme_override_font_sizes/font_size = 18
+text = "+0 koin"
+horizontal_alignment = 1
+
+[node name="ClaimButton" type="Button" parent="Center/Board/Content/Body/Right/Pages/MissionPage/Mission1/Row" unique_id=977116695]
+custom_minimum_size = Vector2(100, 48)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 18
+text = "Ambil"
+
+[node name="Mission2" type="PanelContainer" parent="Center/Board/Content/Body/Right/Pages/MissionPage" unique_id=2131360377]
+layout_mode = 2
+
+[node name="Row" type="HBoxContainer" parent="Center/Board/Content/Body/Right/Pages/MissionPage/Mission2" unique_id=1854781342]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Text" type="Label" parent="Center/Board/Content/Body/Right/Pages/MissionPage/Mission2/Row" unique_id=1078044252]
+custom_minimum_size = Vector2(330, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.9607843, 0.9098039, 0.8235294, 1)
+theme_override_font_sizes/font_size = 19
+text = "Misi"
+autowrap_mode = 3
+
+[node name="Bar" type="ProgressBar" parent="Center/Board/Content/Body/Right/Pages/MissionPage/Mission2/Row" unique_id=896785137]
+custom_minimum_size = Vector2(90, 22)
+layout_mode = 2
+size_flags_vertical = 4
+show_percentage = false
+
+[node name="Count" type="Label" parent="Center/Board/Content/Body/Right/Pages/MissionPage/Mission2/Row" unique_id=2040788748]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9607843, 0.9098039, 0.8235294, 1)
+theme_override_font_sizes/font_size = 18
+text = "0/0"
+horizontal_alignment = 1
+
+[node name="Reward" type="Label" parent="Center/Board/Content/Body/Right/Pages/MissionPage/Mission2/Row" unique_id=929920941]
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.75686276, 0.4392157, 1)
+theme_override_font_sizes/font_size = 18
+text = "+0 koin"
+horizontal_alignment = 1
+
+[node name="ClaimButton" type="Button" parent="Center/Board/Content/Body/Right/Pages/MissionPage/Mission2/Row" unique_id=1133578105]
+custom_minimum_size = Vector2(100, 48)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 18
+text = "Ambil"
+
+[node name="Mission3" type="PanelContainer" parent="Center/Board/Content/Body/Right/Pages/MissionPage" unique_id=459982948]
+layout_mode = 2
+
+[node name="Row" type="HBoxContainer" parent="Center/Board/Content/Body/Right/Pages/MissionPage/Mission3" unique_id=832413833]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Text" type="Label" parent="Center/Board/Content/Body/Right/Pages/MissionPage/Mission3/Row" unique_id=2002600317]
+custom_minimum_size = Vector2(330, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.9607843, 0.9098039, 0.8235294, 1)
+theme_override_font_sizes/font_size = 19
+text = "Misi"
+autowrap_mode = 3
+
+[node name="Bar" type="ProgressBar" parent="Center/Board/Content/Body/Right/Pages/MissionPage/Mission3/Row" unique_id=27549844]
+custom_minimum_size = Vector2(90, 22)
+layout_mode = 2
+size_flags_vertical = 4
+show_percentage = false
+
+[node name="Count" type="Label" parent="Center/Board/Content/Body/Right/Pages/MissionPage/Mission3/Row" unique_id=1181973130]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9607843, 0.9098039, 0.8235294, 1)
+theme_override_font_sizes/font_size = 18
+text = "0/0"
+horizontal_alignment = 1
+
+[node name="Reward" type="Label" parent="Center/Board/Content/Body/Right/Pages/MissionPage/Mission3/Row" unique_id=1874264525]
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.75686276, 0.4392157, 1)
+theme_override_font_sizes/font_size = 18
+text = "+0 koin"
+horizontal_alignment = 1
+
+[node name="ClaimButton" type="Button" parent="Center/Board/Content/Body/Right/Pages/MissionPage/Mission3/Row" unique_id=1003333742]
+custom_minimum_size = Vector2(100, 48)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 18
+text = "Ambil"
+
+[node name="Bonus" type="HBoxContainer" parent="Center/Board/Content/Body/Right/Pages/MissionPage" unique_id=1640448658]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Text" type="Label" parent="Center/Board/Content/Body/Right/Pages/MissionPage/Bonus" unique_id=1688676466]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.9098039, 0.75686276, 0.4392157, 1)
+theme_override_font_sizes/font_size = 20
+text = "Bonus"
+
+[node name="ClaimButton" type="Button" parent="Center/Board/Content/Body/Right/Pages/MissionPage/Bonus" unique_id=1880597687]
+custom_minimum_size = Vector2(110, 48)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 18
+text = "Ambil"
+
+[node name="Footer" type="Label" parent="Center/Board/Content/Body/Right/Pages/MissionPage" unique_id=1083211189]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9607843, 0.9098039, 0.8235294, 1)
+theme_override_font_sizes/font_size = 16
+text = "Hari beruntun"
+horizontal_alignment = 1
+
+[node name="BackButton" type="Button" parent="Center/Board/Content" unique_id=592747146]
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+theme_override_font_sizes/font_size = 22
+text = "Kembali"
+
+[connection signal="pressed" from="Center/Board/Content/Body/Preview/TurnButton" to="." method="_on_turn_button_pressed"]
+[connection signal="pressed" from="Center/Board/Content/Body/Right/TabBar/SkinTab" to="." method="_on_tab_pressed" binds= ["skin"]]
+[connection signal="pressed" from="Center/Board/Content/Body/Right/TabBar/MissionTab" to="." method="_on_tab_pressed" binds= ["mission"]]
+[connection signal="pressed" from="Center/Board/Content/Body/Right/Pages/MissionPage/Mission1/Row/ClaimButton" to="." method="_on_claim_pressed" binds= [0]]
+[connection signal="pressed" from="Center/Board/Content/Body/Right/Pages/MissionPage/Mission2/Row/ClaimButton" to="." method="_on_claim_pressed" binds= [1]]
+[connection signal="pressed" from="Center/Board/Content/Body/Right/Pages/MissionPage/Mission3/Row/ClaimButton" to="." method="_on_claim_pressed" binds= [2]]
+[connection signal="pressed" from="Center/Board/Content/Body/Right/Pages/MissionPage/Bonus/ClaimButton" to="." method="_on_bonus_claim_pressed"]
+[connection signal="pressed" from="Center/Board/Content/BackButton" to="." method="_on_back_button_pressed"]

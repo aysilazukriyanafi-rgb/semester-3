@@ -1,0 +1,30 @@
+MATH MAZE v6 — REVISI VISUAL FANTASY & ANIMASI
+
+Basis: ZIP MathMaze_v6.zip yang diberikan pengguna.
+Arah visual: fantasy cerah dengan lantai batu krem, aksen biru kristal,
+dinding kuil berlumut, dan vegetasi hijau.
+
+Perubahan pada paket ini:
+1. Memperbarui atlas empat tile (64x64 per tile):
+   - Tile 0: lantai batu terang.
+   - Tile 1: lantai dengan bayangan tepi lembut.
+   - Tile 2: dinding batu kuil dengan aksen rune dan lumut.
+   - Tile 3: vegetasi tropis.
+2. Menstabilkan animasi pemain:
+   - Menghapus rotasi dan perubahan skala otomatis saat bergerak.
+   - Mengunci skala sprite pada ukuran scene.
+   - Menggunakan FPS bawaan SpriteFrames (7 FPS), tanpa pengali speed_scale.
+   - Saat diam, animasi berhenti pada frame pertama.
+
+Yang sengaja tidak diubah:
+- Algoritma dan susunan gameplay labirin.
+- Tiga gerbang, puzzle matematika, skor, koin, nyawa, timer,
+  power-up, mumi, jebakan, kontrol, dan alur menang/kalah.
+- Ukuran tile 64x64, koordinat atlas, dan collision tile dinding.
+
+Catatan pengujian:
+- Integritas ZIP dan keberadaan file diperiksa.
+- Pemeriksaan visual dilakukan pada atlas.
+- Godot tidak tersedia di lingkungan penyusunan ini, sehingga proyek
+  belum dapat dijalankan untuk uji runtime. Jalankan salinan proyek ini
+  di Godot dan bandingkan dengan proyek asli sebelum mengganti proyek utama.

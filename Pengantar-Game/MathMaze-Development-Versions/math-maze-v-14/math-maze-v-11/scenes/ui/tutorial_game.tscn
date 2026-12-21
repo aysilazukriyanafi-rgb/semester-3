@@ -1,0 +1,115 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/tutorial_game.gd" id="1_ohv6x"]
+[ext_resource type="Texture2D" path="res://assets/ui/Pixel Temple Mission Intro.png" id="2_bpkul"]
+
+[node name="TutorialGame" type="Control" unique_id=50137231]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_ohv6x")
+
+[node name="Background" type="TextureRect" parent="." unique_id=149281985]
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+texture = ExtResource("2_bpkul")
+expand_mode = 1
+
+[node name="Shade" type="ColorRect" parent="." unique_id=1639238276]
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0, 0, 0, 0.55)
+
+[node name="Center" type="CenterContainer" parent="." unique_id=1158283797]
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+
+[node name="Board" type="PanelContainer" parent="Center" unique_id=2073691088]
+custom_minimum_size = Vector2(860, 0)
+layout_mode = 2
+
+[node name="Content" type="VBoxContainer" parent="Center/Board" unique_id=936319202]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Title" type="Label" parent="Center/Board/Content" unique_id=682398068]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.75686276, 0.4392157, 1)
+theme_override_font_sizes/font_size = 36
+text = "CARA BERMAIN"
+horizontal_alignment = 1
+
+[node name="Step1" type="Label" parent="Center/Board/Content" unique_id=1752093112]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9607843, 0.9098039, 0.8235294, 1)
+theme_override_font_sizes/font_size = 19
+text = "1. Bergerak: tombol W A S D atau panah. Tekan M untuk mematikan suara."
+
+[node name="Step2" type="Label" parent="Center/Board/Content" unique_id=189853244]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9607843, 0.9098039, 0.8235294, 1)
+theme_override_font_sizes/font_size = 19
+text = "2. Baca teka-teki gerbang di atas layar, misalnya  ? × ? + ? = 29."
+
+[node name="Step3" type="Label" parent="Center/Board/Content" unique_id=1614471498]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9607843, 0.9098039, 0.8235294, 1)
+theme_override_font_sizes/font_size = 19
+text = "3. Kumpulkan batu angka di labirin. Tidak semua batu perlu dipakai."
+
+[node name="Step4" type="Label" parent="Center/Board/Content" unique_id=1215459354]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9607843, 0.9098039, 0.8235294, 1)
+theme_override_font_sizes/font_size = 19
+text = "4. Dekati gerbang yang bercahaya, tekan E, lalu susun batu ke dalam kotak."
+
+[node name="Step5" type="Label" parent="Center/Board/Content" unique_id=123245575]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9607843, 0.9098039, 0.8235294, 1)
+theme_override_font_sizes/font_size = 19
+text = "5. Jawaban salah atau waktu gerbang habis mengurangi 1 nyawa."
+
+[node name="Step6" type="Label" parent="Center/Board/Content" unique_id=648655690]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9607843, 0.9098039, 0.8235294, 1)
+theme_override_font_sizes/font_size = 19
+text = "6. Awas duri! Duri berkedip merah sebelum keluar. Kena duri = -1 nyawa."
+
+[node name="Step7" type="Label" parent="Center/Board/Content" unique_id=1950206687]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9607843, 0.9098039, 0.8235294, 1)
+theme_override_font_sizes/font_size = 19
+text = "7. Power-up: sepatu kilat, es pembeku mumi dan duri, perisai, dan jam +20 detik."
+
+[node name="Step8" type="Label" parent="Center/Board/Content" unique_id=1470220753]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9607843, 0.9098039, 0.8235294, 1)
+theme_override_font_sizes/font_size = 19
+text = "8. Combo: ambil koin beruntun dalam 2,5 detik agar koinnya berlipat."
+
+[node name="Step9" type="Label" parent="Center/Board/Content" unique_id=1204556640]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9607843, 0.9098039, 0.8235294, 1)
+theme_override_font_sizes/font_size = 19
+text = "9. Dari level 3 ada mumi. Tertangkap membuat batumu terlempar."
+
+[node name="Step10" type="Label" parent="Center/Board/Content" unique_id=22972396]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9607843, 0.9098039, 0.8235294, 1)
+theme_override_font_sizes/font_size = 19
+text = "10. Mode Tantangan terbuka setelah Level 5: ronde demi ronde, makin sulit."
+
+[node name="MenuButton" type="Button" parent="Center/Board/Content" unique_id=1942646661]
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 22
+text = "Menu Utama"
+
+[connection signal="pressed" from="Center/Board/Content/MenuButton" to="." method="_on_menu_button_pressed"]

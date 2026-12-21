@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/intro_game.gd" id="1_gf5xp"]
+[ext_resource type="Texture2D" path="res://assets/ui/Pixel Temple Mission Intro.png" id="2_yc3fj"]
+
+[node name="IntroGame" type="Control" unique_id=946086660]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_gf5xp")
+
+[node name="Background" type="TextureRect" parent="." unique_id=159259092]
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+texture = ExtResource("2_yc3fj")
+expand_mode = 1
+
+[node name="NextButton" type="Button" parent="." unique_id=1869783218]
+layout_mode = 0
+offset_left = 505.0
+offset_top = 512.0
+offset_right = 775.0
+offset_bottom = 560.0
+focus_mode = 0
+theme_type_variation = &"Hotspot"
+
+[connection signal="pressed" from="NextButton" to="." method="_on_next_button_pressed"]

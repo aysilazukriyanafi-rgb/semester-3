@@ -1,0 +1,109 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/gameplay/hud.gd" id="1_3qdtj"]
+[ext_resource type="Texture2D" path="res://assets/ui/heart_full1.png" id="2_qcwkn"]
+
+[node name="HUD" type="CanvasLayer" unique_id=1477736634]
+script = ExtResource("1_3qdtj")
+
+[node name="TopBar" type="PanelContainer" parent="." unique_id=664290591]
+offset_left = 10.0
+offset_top = 8.0
+offset_right = 1270.0
+offset_bottom = 100.0
+theme_type_variation = &"TopBar"
+
+[node name="Row" type="HBoxContainer" parent="TopBar" unique_id=487356031]
+layout_mode = 2
+theme_override_constants/separation = 22
+alignment = 1
+
+[node name="Hearts" type="HBoxContainer" parent="TopBar/Row" unique_id=1180739869]
+layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="Heart1" type="TextureRect" parent="TopBar/Row/Hearts" unique_id=462658251]
+layout_mode = 2
+texture = ExtResource("2_qcwkn")
+stretch_mode = 3
+
+[node name="Heart2" type="TextureRect" parent="TopBar/Row/Hearts" unique_id=1288592578]
+layout_mode = 2
+texture = ExtResource("2_qcwkn")
+stretch_mode = 3
+
+[node name="Heart3" type="TextureRect" parent="TopBar/Row/Hearts" unique_id=2049349800]
+layout_mode = 2
+texture = ExtResource("2_qcwkn")
+stretch_mode = 3
+
+[node name="Info" type="VBoxContainer" parent="TopBar/Row" unique_id=779365419]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="CoinLabel" type="Label" parent="TopBar/Row/Info" unique_id=1485647637]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.75686276, 0.4392157, 1)
+theme_override_font_sizes/font_size = 20
+text = "Koin: 0"
+horizontal_alignment = 1
+
+[node name="TimeLabel" type="Label" parent="TopBar/Row/Info" unique_id=1078780221]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9607843, 0.9098039, 0.8235294, 1)
+theme_override_font_sizes/font_size = 18
+text = "00:00"
+horizontal_alignment = 1
+
+[node name="PuzzleBox" type="VBoxContainer" parent="TopBar/Row" unique_id=1553455456]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="PuzzleLabel" type="Label" parent="TopBar/Row/PuzzleBox" unique_id=1027413880]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.75686276, 0.4392157, 1)
+theme_override_font_sizes/font_size = 28
+text = "Gerbang 1:   ? + ? = 12"
+horizontal_alignment = 1
+
+[node name="BagLabel" type="Label" parent="TopBar/Row/PuzzleBox" unique_id=1814514790]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9607843, 0.9098039, 0.8235294, 1)
+theme_override_font_sizes/font_size = 20
+text = "Tas: (kosong)"
+horizontal_alignment = 1
+
+[node name="PauseButton" type="Button" parent="TopBar/Row" unique_id=90223753]
+custom_minimum_size = Vector2(150, 48)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+theme_override_font_sizes/font_size = 18
+text = "Jeda (Esc)"
+
+[node name="PromptLabel" type="Label" parent="." unique_id=1993419076]
+offset_top = 625.0
+offset_right = 1280.0
+offset_bottom = 661.0
+theme_override_colors/font_color = Color(0.9607843, 0.9098039, 0.8235294, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+
+[node name="MessageLabel" type="Label" parent="." unique_id=1042569798]
+offset_top = 665.0
+offset_right = 1280.0
+offset_bottom = 701.0
+theme_override_colors/font_color = Color(0.9098039, 0.75686276, 0.4392157, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1
+
+[connection signal="pressed" from="TopBar/Row/PauseButton" to="." method="_on_pause_button_pressed"]

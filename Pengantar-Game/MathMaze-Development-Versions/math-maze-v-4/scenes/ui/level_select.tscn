@@ -1,0 +1,231 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/level_select.gd" id="1_7l8mc"]
+[ext_resource type="Texture2D" path="res://assets/ui/Math Maze_ The Lost Temple.png" id="2_ccmqc"]
+[ext_resource type="PackedScene" path="res://scenes/ui/stars.tscn" id="3_swyxg"]
+
+[node name="LevelSelect" type="Control" unique_id=1442353467]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_7l8mc")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1505230515]
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+texture = ExtResource("2_ccmqc")
+expand_mode = 1
+
+[node name="Shade" type="ColorRect" parent="." unique_id=2146708368]
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0, 0, 0, 0.65)
+
+[node name="Center" type="CenterContainer" parent="." unique_id=1285345573]
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+
+[node name="Board" type="PanelContainer" parent="Center" unique_id=1425802844]
+custom_minimum_size = Vector2(960, 0)
+layout_mode = 2
+
+[node name="Content" type="VBoxContainer" parent="Center/Board" unique_id=92213159]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Title" type="Label" parent="Center/Board/Content" unique_id=21736150]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.75686276, 0.4392157, 1)
+theme_override_font_sizes/font_size = 36
+text = "PILIH LEVEL"
+horizontal_alignment = 1
+
+[node name="CoinLabel" type="Label" parent="Center/Board/Content" unique_id=655687949]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9607843, 0.9098039, 0.8235294, 1)
+theme_override_font_sizes/font_size = 22
+text = "Koin: 0"
+horizontal_alignment = 1
+
+[node name="Cards" type="HBoxContainer" parent="Center/Board/Content" unique_id=541273954]
+layout_mode = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="Level1" type="VBoxContainer" parent="Center/Board/Content/Cards" unique_id=1826506321]
+custom_minimum_size = Vector2(290, 0)
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="Center/Board/Content/Cards/Level1" unique_id=880633957]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.75686276, 0.4392157, 1)
+theme_override_font_sizes/font_size = 26
+text = "Level 1"
+horizontal_alignment = 1
+
+[node name="NameLabel" type="Label" parent="Center/Board/Content/Cards/Level1" unique_id=1462010015]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9607843, 0.9098039, 0.8235294, 1)
+theme_override_font_sizes/font_size = 22
+text = "Halaman Candi"
+horizontal_alignment = 1
+
+[node name="DescLabel" type="Label" parent="Center/Board/Content/Cards/Level1" unique_id=1059874132]
+custom_minimum_size = Vector2(280, 52)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9607843, 0.9098039, 0.8235294, 1)
+theme_override_font_sizes/font_size = 17
+text = "Tambah dan kurang"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Stars" parent="Center/Board/Content/Cards/Level1" unique_id=1253973098 instance=ExtResource("3_swyxg")]
+layout_mode = 2
+
+[node name="BestLabel" type="Label" parent="Center/Board/Content/Cards/Level1" unique_id=950570503]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9607843, 0.9098039, 0.8235294, 1)
+theme_override_font_sizes/font_size = 16
+text = "Waktu terbaik: -"
+horizontal_alignment = 1
+
+[node name="PlayButton" type="Button" parent="Center/Board/Content/Cards/Level1" unique_id=116689436]
+custom_minimum_size = Vector2(200, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+theme_override_font_sizes/font_size = 22
+text = "Main"
+
+[node name="Level2" type="VBoxContainer" parent="Center/Board/Content/Cards" unique_id=1131527565]
+custom_minimum_size = Vector2(290, 0)
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="Center/Board/Content/Cards/Level2" unique_id=520555788]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.75686276, 0.4392157, 1)
+theme_override_font_sizes/font_size = 26
+text = "Level 2"
+horizontal_alignment = 1
+
+[node name="NameLabel" type="Label" parent="Center/Board/Content/Cards/Level2" unique_id=378375731]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9607843, 0.9098039, 0.8235294, 1)
+theme_override_font_sizes/font_size = 22
+text = "Lorong Gelap"
+horizontal_alignment = 1
+
+[node name="DescLabel" type="Label" parent="Center/Board/Content/Cards/Level2" unique_id=1284350902]
+custom_minimum_size = Vector2(280, 52)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9607843, 0.9098039, 0.8235294, 1)
+theme_override_font_sizes/font_size = 17
+text = "Kali dan bagi, hanya diterangi obor"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Stars" parent="Center/Board/Content/Cards/Level2" unique_id=1481541180 instance=ExtResource("3_swyxg")]
+layout_mode = 2
+
+[node name="BestLabel" type="Label" parent="Center/Board/Content/Cards/Level2" unique_id=222917958]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9607843, 0.9098039, 0.8235294, 1)
+theme_override_font_sizes/font_size = 16
+text = "Waktu terbaik: -"
+horizontal_alignment = 1
+
+[node name="PlayButton" type="Button" parent="Center/Board/Content/Cards/Level2" unique_id=1922882084]
+custom_minimum_size = Vector2(200, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+theme_override_font_sizes/font_size = 22
+text = "Main"
+
+[node name="Level3" type="VBoxContainer" parent="Center/Board/Content/Cards" unique_id=920665596]
+custom_minimum_size = Vector2(290, 0)
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="Center/Board/Content/Cards/Level3" unique_id=735881599]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.75686276, 0.4392157, 1)
+theme_override_font_sizes/font_size = 26
+text = "Level 3"
+horizontal_alignment = 1
+
+[node name="NameLabel" type="Label" parent="Center/Board/Content/Cards/Level3" unique_id=1239029214]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9607843, 0.9098039, 0.8235294, 1)
+theme_override_font_sizes/font_size = 22
+text = "Ruang Mumi"
+horizontal_alignment = 1
+
+[node name="DescLabel" type="Label" parent="Center/Board/Content/Cards/Level3" unique_id=1145405572]
+custom_minimum_size = Vector2(280, 52)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9607843, 0.9098039, 0.8235294, 1)
+theme_override_font_sizes/font_size = 17
+text = "Operasi campuran, awas dikejar mumi"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Stars" parent="Center/Board/Content/Cards/Level3" unique_id=2052224140 instance=ExtResource("3_swyxg")]
+layout_mode = 2
+
+[node name="BestLabel" type="Label" parent="Center/Board/Content/Cards/Level3" unique_id=1577990323]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9607843, 0.9098039, 0.8235294, 1)
+theme_override_font_sizes/font_size = 16
+text = "Waktu terbaik: -"
+horizontal_alignment = 1
+
+[node name="PlayButton" type="Button" parent="Center/Board/Content/Cards/Level3" unique_id=51870004]
+custom_minimum_size = Vector2(200, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+theme_override_font_sizes/font_size = 22
+text = "Main"
+
+[node name="Bottom" type="HBoxContainer" parent="Center/Board/Content" unique_id=2144575761]
+layout_mode = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="ShopButton" type="Button" parent="Center/Board/Content/Bottom" unique_id=1722317083]
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 22
+text = "Toko Skin"
+
+[node name="MenuButton" type="Button" parent="Center/Board/Content/Bottom" unique_id=2146101414]
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 22
+text = "Menu Utama"
+
+[connection signal="pressed" from="Center/Board/Content/Cards/Level1/PlayButton" to="." method="_on_play_button_pressed" binds= [0]]
+[connection signal="pressed" from="Center/Board/Content/Cards/Level2/PlayButton" to="." method="_on_play_button_pressed" binds= [1]]
+[connection signal="pressed" from="Center/Board/Content/Cards/Level3/PlayButton" to="." method="_on_play_button_pressed" binds= [2]]
+[connection signal="pressed" from="Center/Board/Content/Bottom/ShopButton" to="." method="_on_shop_button_pressed"]
+[connection signal="pressed" from="Center/Board/Content/Bottom/MenuButton" to="." method="_on_menu_button_pressed"]
+
+[editable path="Center/Board/Content/Cards/Level1/Stars"]
+
+[editable path="Center/Board/Content/Cards/Level2/Stars"]
+
+[editable path="Center/Board/Content/Cards/Level3/Stars"]

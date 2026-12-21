@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/item_card.gd" id="1_tahpi"]
+[ext_resource type="Texture2D" path="res://assets/characters/frames/walk_down.png" id="2_yiig3"]
+
+[node name="ItemCard" type="PanelContainer" unique_id=892247618]
+custom_minimum_size = Vector2(138, 0)
+script = ExtResource("1_tahpi")
+
+[node name="Box" type="VBoxContainer" parent="." unique_id=396695876]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="IconBox" type="Control" parent="Box" unique_id=678234113]
+custom_minimum_size = Vector2(112, 96)
+clip_contents = true
+layout_mode = 2
+
+[node name="BackLayer" type="Node2D" parent="Box/IconBox" unique_id=78275056]
+
+[node name="TrailLayer" type="Node2D" parent="Box/IconBox" unique_id=1113307489]
+
+[node name="Body" type="Sprite2D" parent="Box/IconBox" unique_id=1480473411]
+z_index = 1
+position = Vector2(56, 50)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_yiig3")
+
+[node name="HeadLayer" type="Node2D" parent="Box/IconBox" unique_id=2066104930]
+z_index = 2
+
+[node name="NameLabel" type="Label" parent="Box" unique_id=962784380]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9607843, 0.9098039, 0.8235294, 1)
+theme_override_font_sizes/font_size = 15
+text = "Nama"
+horizontal_alignment = 1
+
+[node name="RarityLabel" type="Label" parent="Box" unique_id=263771105]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9607843, 0.9098039, 0.8235294, 1)
+theme_override_font_sizes/font_size = 14
+text = "Biasa"
+horizontal_alignment = 1
+
+[node name="ActionButton" type="Button" parent="Box" unique_id=511757967]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 16
+text = "30 koin"

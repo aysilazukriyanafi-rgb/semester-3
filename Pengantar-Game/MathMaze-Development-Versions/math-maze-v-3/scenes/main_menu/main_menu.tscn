@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/main_menu/main_menu.gd" id="1_0ebjn"]
+[ext_resource type="Texture2D" path="res://assets/ui/Math Maze_ The Lost Temple.png" id="2_ob46e"]
+
+[node name="MainMenu" type="Control" unique_id=1792600784]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_0ebjn")
+
+[node name="Background" type="TextureRect" parent="." unique_id=208926092]
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+texture = ExtResource("2_ob46e")
+expand_mode = 1
+
+[node name="PlayButton" type="Button" parent="." unique_id=1834075969]
+layout_mode = 0
+offset_left = 469.0
+offset_top = 367.0
+offset_right = 813.0
+offset_bottom = 421.0
+focus_mode = 0
+theme_type_variation = &"Hotspot"
+
+[node name="HowToPlayButton" type="Button" parent="." unique_id=482268762]
+layout_mode = 0
+offset_left = 478.0
+offset_top = 459.0
+offset_right = 806.0
+offset_bottom = 511.0
+focus_mode = 0
+theme_type_variation = &"Hotspot"
+
+[node name="ExitButton" type="Button" parent="." unique_id=1554396441]
+layout_mode = 0
+offset_left = 477.0
+offset_top = 547.0
+offset_right = 805.0
+offset_bottom = 599.0
+focus_mode = 0
+theme_type_variation = &"Hotspot"
+
+[connection signal="pressed" from="PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="HowToPlayButton" to="." method="_on_how_to_play_button_pressed"]
+[connection signal="pressed" from="ExitButton" to="." method="_on_exit_button_pressed"]

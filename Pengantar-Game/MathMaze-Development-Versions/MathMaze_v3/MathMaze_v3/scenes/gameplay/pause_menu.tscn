@@ -1,0 +1,57 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/gameplay/pause_menu.gd" id="1_kio4e"]
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=244658208]
+layer = 10
+script = ExtResource("1_kio4e")
+
+[node name="Shade" type="ColorRect" parent="." unique_id=155599594]
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0, 0, 0, 0.7)
+
+[node name="Center" type="CenterContainer" parent="." unique_id=1631823257]
+offset_right = 1280.0
+offset_bottom = 720.0
+
+[node name="Board" type="PanelContainer" parent="Center" unique_id=1012271419]
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+
+[node name="Content" type="VBoxContainer" parent="Center/Board" unique_id=628927865]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Title" type="Label" parent="Center/Board/Content" unique_id=1777405299]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.75686276, 0.4392157, 1)
+theme_override_font_sizes/font_size = 30
+text = "PERMAINAN DIJEDA"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="Center/Board/Content" unique_id=1301172828]
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 22
+text = "Lanjutkan"
+
+[node name="RestartButton" type="Button" parent="Center/Board/Content" unique_id=1701496555]
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 22
+text = "Ulangi Level"
+
+[node name="MenuButton" type="Button" parent="Center/Board/Content" unique_id=982443358]
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 22
+text = "Menu Utama"
+
+[connection signal="pressed" from="Center/Board/Content/ResumeButton" to="." method="_on_resume_button_pressed"]
+[connection signal="pressed" from="Center/Board/Content/RestartButton" to="." method="_on_restart_button_pressed"]
+[connection signal="pressed" from="Center/Board/Content/MenuButton" to="." method="_on_menu_button_pressed"]

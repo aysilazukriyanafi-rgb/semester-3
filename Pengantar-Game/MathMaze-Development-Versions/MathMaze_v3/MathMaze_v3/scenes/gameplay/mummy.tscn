@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/gameplay/mummy.gd" id="1_to1gm"]
+[ext_resource type="Texture2D" path="res://assets/characters/mummy.png" id="2_ie1qb"]
+
+[node name="Mummy" type="Node2D" unique_id=360288595]
+script = ExtResource("1_to1gm")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1396634919]
+position = Vector2(0, -14)
+texture = ExtResource("2_ie1qb")

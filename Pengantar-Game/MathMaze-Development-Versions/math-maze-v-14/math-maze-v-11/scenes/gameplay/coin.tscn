@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://jt3i5tuqg3b3"]
+
+[ext_resource type="Script" uid="uid://bfh6l3t2y02eu" path="res://scenes/gameplay/pickup.gd" id="1_vqx7u"]
+[ext_resource type="Texture2D" uid="uid://coqejd1ws3luy" path="res://assets/environment/koin.png" id="2_da7df"]
+
+[node name="Coin" type="Node2D" unique_id=678178013]
+script = ExtResource("1_vqx7u")
+is_coin = true
+
+[node name="Picture" type="Sprite2D" parent="." unique_id=1196608651]
+position = Vector2(1.9999981, 4)
+scale = Vector2(0.47786397, 0.48016453)
+texture = ExtResource("2_da7df")

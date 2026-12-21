@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/gameplay/pickup.gd" id="1_iqxa8"]
+[ext_resource type="Texture2D" path="res://assets/environment/batu_angka.png" id="2_hjn4s"]
+
+[node name="Stone" type="Node2D" unique_id=230441780]
+script = ExtResource("1_iqxa8")
+
+[node name="Picture" type="Sprite2D" parent="." unique_id=931260191]
+texture = ExtResource("2_hjn4s")
+
+[node name="Number" type="Label" parent="Picture" unique_id=1385514170]
+offset_left = -24.0
+offset_top = -20.0
+offset_right = 24.0
+offset_bottom = 20.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 22
+text = "7"
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -1,0 +1,82 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/gameplay/victory_screen.gd" id="1_0mlj0"]
+[ext_resource type="PackedScene" path="res://scenes/ui/stars.tscn" id="2_0p5k4"]
+
+[node name="VictoryScreen" type="CanvasLayer" unique_id=1033796268]
+layer = 10
+script = ExtResource("1_0mlj0")
+
+[node name="Shade" type="ColorRect" parent="." unique_id=700560601]
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0, 0, 0, 0.7)
+
+[node name="Center" type="CenterContainer" parent="." unique_id=1409712837]
+offset_right = 1280.0
+offset_bottom = 720.0
+
+[node name="Board" type="PanelContainer" parent="Center" unique_id=1550320449]
+custom_minimum_size = Vector2(640, 0)
+layout_mode = 2
+
+[node name="Content" type="VBoxContainer" parent="Center/Board" unique_id=536912298]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Title" type="Label" parent="Center/Board/Content" unique_id=845460913]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.75686276, 0.4392157, 1)
+theme_override_font_sizes/font_size = 36
+text = "LEVEL SELESAI!"
+horizontal_alignment = 1
+
+[node name="Stars" parent="Center/Board/Content" unique_id=1253973098 instance=ExtResource("2_0p5k4")]
+layout_mode = 2
+
+[node name="Summary" type="Label" parent="Center/Board/Content" unique_id=1665220912]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9607843, 0.9098039, 0.8235294, 1)
+theme_override_font_sizes/font_size = 22
+text = "Waktu 00:00"
+horizontal_alignment = 1
+
+[node name="EquationTitle" type="Label" parent="Center/Board/Content" unique_id=1093006849]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.75686276, 0.4392157, 1)
+theme_override_font_sizes/font_size = 18
+text = "Yang sudah kamu pecahkan:"
+horizontal_alignment = 1
+
+[node name="Equations" type="Label" parent="Center/Board/Content" unique_id=1107903853]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9607843, 0.9098039, 0.8235294, 1)
+theme_override_font_sizes/font_size = 24
+text = "3 + 4 = 7"
+horizontal_alignment = 1
+
+[node name="NextButton" type="Button" parent="Center/Board/Content" unique_id=390869193]
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 22
+text = "Level Berikutnya"
+
+[node name="RestartButton" type="Button" parent="Center/Board/Content" unique_id=103989618]
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 22
+text = "Main Lagi"
+
+[node name="LevelsButton" type="Button" parent="Center/Board/Content" unique_id=1644394545]
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 22
+text = "Pilih Level / Toko"
+
+[connection signal="pressed" from="Center/Board/Content/NextButton" to="." method="_on_next_button_pressed"]
+[connection signal="pressed" from="Center/Board/Content/RestartButton" to="." method="_on_restart_button_pressed"]
+[connection signal="pressed" from="Center/Board/Content/LevelsButton" to="." method="_on_levels_button_pressed"]

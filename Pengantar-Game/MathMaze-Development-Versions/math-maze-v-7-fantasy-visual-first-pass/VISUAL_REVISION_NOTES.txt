@@ -1,0 +1,12 @@
+MATH MAZE - VISUAL REVISION (FIRST PASS)
+
+Changes in this archive:
+1. The gameplay maze now uses a fixed random seed (20261216), so the same maze layout is produced on each new run instead of changing every time.
+2. The tile atlas at assets/tiles/atlas.png has been refreshed using the fantasy temple-garden visual direction (gold/blue ornamentation, pale stone, greenery).
+3. assets/environment/fantasy_map_reference.png is an additional full-map visual reference for the intended premium fantasy direction. It is not wired as the live gameplay background because its baked-in artwork geometry does not exactly match the TileMap collision grid.
+4. Existing TileSet collision polygons and gameplay nodes/scripts are preserved.
+
+IMPORTANT:
+This is a safe first visual pass, not yet the final handcrafted level conversion. The current maze is still generated from the existing 35x13 TileMap grid, but with a deterministic layout. A fully bespoke map matching the reference artwork pixel-for-pixel requires aligning every walkable tile, wall collision, gate, exit, pickup spawn and enemy navigation cell to the final map composition. That alignment has not been faked here.
+
+Open the project folder MathMaze_v5 in Godot 4.7. Let Godot import the new PNG assets before running the project.
